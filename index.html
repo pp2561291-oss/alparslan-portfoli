@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alparslan Myradow — 3D Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 15%, rgba(56,189,248,0.18), transparent 40%),
+                  radial-gradient(circle at 80% 20%, rgba(34,197,94,0.16), transparent 40%),
+                  #060b16;
+      color: #f8fafc;
+      line-height: 1.6;
+      padding: 32px 20px 64px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .top { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 16px; }
+    .lang-btn {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid #334155;
+      background: #0f172a; color: #cbd5e1; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn.active { background: #38bdf8; color: #041019; border-color: #38bdf8; }
+
+    .hero {
+      display: grid; grid-template-columns: 1.5fr 0.7fr; gap: 24px; align-items: center;
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148,163,184,0.22);
+      border-radius: 22px; padding: 30px; margin-bottom: 42px;
+    }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+
+    h1 { font-size: 2.3rem; margin-bottom: 10px; color: #38bdf8; }
+    .roles-line {
+      background: rgba(56,189,248,0.12); border-left: 4px solid #22c55e;
+      padding: 10px 14px; border-radius: 8px; font-weight: 600; margin-bottom: 14px;
+    }
+    .desc { color: #cbd5e1; margin-bottom: 18px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 700;
+      background: #22c55e; color: #05120a;
+    }
+    .btn.alt { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+
+    /* 3D Kub */
+    .cube-area { display: flex; flex-direction: column; align-items: center; justify-content: center; perspective: 800px; min-height: 200px; }
+    .cube {
+      width: 110px; height: 110px; position: relative; transform-style: preserve-3d;
+      animation: rot3d 12s linear infinite;
+    }
+    @keyframes rot3d {
+      0% { transform: rotateX(-20deg) rotateY(0deg); }
+      100% { transform: rotateX(-20deg) rotateY(360deg); }
+    }
+    .face {
+      position: absolute; width: 110px; height: 110px;
+      border: 1px solid #38bdf8; background: rgba(56,189,248,0.16);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      font-weight: 800; font-size: 0.9rem;
+    }
+    .f1 { transform: translateZ(55px); }
+    .f2 { transform: rotateY(180deg) translateZ(55px); }
+    .f3 { transform: rotateY(90deg) translateZ(55px); }
+    .f4 { transform: rotateY(-90deg) translateZ(55px); }
+    .f5 { transform: rotateX(90deg) translateZ(55px); }
+    .f6 { transform: rotateX(-90deg) translateZ(55px); }
+
+    h2 { font-size: 1.45rem; margin-bottom: 16px; color: #38bdf8; }
+    section { margin-bottom: 44px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: rgba(30, 41, 59, 0.78); border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 16px; padding: 18px; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-5px) scale(1.01); border-color: #22c55e; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 0.76rem; background: rgba(56,189,248,0.15); color: #7dd3fc; padding: 3px 8px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <button class="lang-btn active" id="enBtn">EN</button>
+      <button class="lang-btn" id="tkBtn">TK</button>
+    </div>
+
+    <header class="hero">
+      <div>
+        <h1 id="title">Alparslan Myradow</h1>
+        <div class="roles-line">
+          JavaScript and TypeScript Fullstack Engineer | React Native Mobile App Developer | Open source | Contributer
+        </div>
+        <p class="desc" id="heroDesc">
+          3D-styled developer portfolio showcasing practical web apps, React Native and game ideas, 3D models, and open-source contributions.
+        </p>
+        <div class="btns">
+          <a class="btn" href="https://github.com/pp2561291-oss" target="_blank" id="ghBtn">GitHub Profile</a>
+          <a class="btn alt" href="mailto:pp2561291@gmail.com">pp2561291@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="cube-area">
+        <div class="cube">
+          <div class="face f1">JS / TS</div>
+          <div class="face f2">OPEN<br/>SOURCE</div>
+          <div class="face f3">REACT<br/>NATIVE</div>
+          <div class="face f4">FULL<br/>STACK</div>
+          <div class="face f5">3D WEB</div>
+          <div class="face f6">GITHUB</div>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2 id="rolesTitle">Role Explanations</h2>
+      <div class="grid" id="rolesBox"></div>
+    </section>
+
+    <section>
+      <h2 id="stackTitle">GitHub Tools & Languages</h2>
+      <div class="grid" id="stackBox"></div>
+    </section>
+
+    <section>
+      <h2 id="projTitle">Projects & Contributions</h2>
+      <div class="grid" id="projBox"></div>
+    </section>
+  </div>
+
+  <script>
+    const data = {
+      en: {
+        heroDesc: "3D-styled developer portfolio showcasing practical web apps, React Native and game ideas, 3D models, and open-source contributions.",
+        ghBtn: "GitHub Profile",
+        rolesTitle: "Role Explanations",
+        stackTitle: "GitHub Tools & Languages",
+        projTitle: "Projects & Contributions",
+        roles: [
+          { t: "JS & TS Fullstack Engineer", d: "Combining user interfaces and interactive logic with structured application code using JavaScript and TypeScript." },
+          { t: "React Native Mobile App Developer", d: "Building mobile interfaces and interactive concepts such as robot companion and game ideas." },
+          { t: "Open Source", d: "Exploring public repositories, learning from real code, and using Git and GitHub workflows." },
+          { t: "Contributor", d: "Helping projects grow through commits, fixes, UI improvements, and steady daily practice." }
+        ],
+        stack: [
+          { t: "JavaScript & TypeScript", d: "Interactive web logic and typed code structure." },
+          { t: "React Native & React", d: "Component-based UI and mobile app concepts." },
+          { t: "HTML5, CSS3 & Tailwind", d: "Layout, 3D transforms, animations, and responsive design." },
+          { t: "Git, GitHub, Netlify & Blender", d: "Version control, hosting, and 3D robot character modeling." }
+        ],
+        projects: [
+          { t: "My AI Robot & Companion Game", d: "Interactive robot companion concept with blue-green-white 3D design.", tags: ["React Native", "TypeScript", "3D"] },
+          { t: "Nazar Market & Sohbet Barber", d: "Practical web apps built for local catalog, booking, and management.", tags: ["HTML5", "CSS3", "JavaScript"] },
+          { t: "Ejegul Teacher's & Chemistry Lab", d: "Educational web tools for class schedules, admin panel, and reactions.", tags: ["Web Apps", "UI"] }
+        ]
+      },
+      tk: {
+        heroDesc: "Amaly web programmalary, React Native we oyun pikirlerini, 3D modelleri we acyk cesme gosantlaryny gorkezyan 3D portfolio.",
+        ghBtn: "GitHub Profilim",
+        rolesTitle: "Ugurlaryn Dusundirisi",
+        stackTitle: "GitHub-da Ulanylyan Zatlarym",
+        projTitle: "Taslamalar we Gosantlar",
+        roles: [
+          { t: "JS & TS Fullstack Engineer", d: "Ulanyjy interfeysini we interaktiw logikany JavaScript hem TypeScript bilen birlesdirip islemek." },
+          { t: "React Native Mobile App Developer", d: "Mobil interfeysler, robot yoldas we oyun pikirleri ustunde islemek." },
+          { t: "Open Source", d: "Acyk repozitoriyalary owrenmek we Git hem GitHub arkaly islemek." },
+          { t: "Contributor", d: "Commit-ler, duzedisler we her gunki tejribe arkaly taslamalara gosant gosmak." }
+        ],
+        stack: [
+          { t: "JavaScript & TypeScript", d: "Web logikasy we tertipli tipli kod yazmak." },
+          { t: "React Native & React", d: "Komponentler we mobil interfeys pikirleri." },
+          { t: "HTML5, CSS3 & Tailwind", d: "Gurlus, 3D hereketler, animasiyalar we dizayn." },
+          { t: "Git, GitHub, Netlify & Blender", d: "Wersiya dolandyrysy, yerlesdirmek we 3D robot modeller." }
+        ],
+        projects: [
+          { t: "My AI Robot & Yoldas Oyny", d: "Gok-yasyl-ak 3D dizaynly interaktiw robot yoldas konsepsiyasy.", tags: ["React Native", "TypeScript", "3D"] },
+          { t: "Nazar Market & Sohbet Barber", d: "Harytlar sanawy we wagt bellemek ucin doredilen web saytlar.", tags: ["HTML5", "CSS3", "JavaScript"] },
+          { t: "Ejegul Teacher's & Himiya Lab", d: "Sapak tertibi, admin paneli we himiki synaglar ucin web gurallar.", tags: ["Web Apps", "UI"] }
+        ]
+      }
+    };
+
+    function render(lang) {
+      const d = data[lang];
+      document.getElementById("heroDesc").textContent = d.heroDesc;
+      document.getElementById("ghBtn").textContent = d.ghBtn;
+      document.getElementById("rolesTitle").textContent = d.rolesTitle;
+      document.getElementById("stackTitle").textContent = d.stackTitle;
+      document.getElementById("projTitle").textContent = d.projTitle;
+
+      document.getElementById("rolesBox").innerHTML = d.roles.map(x =>
+        `<div class="card"><h3>${x.t}</h3><p>${x.d}</p></div>`
+      ).join("");
+
+      document.getElementById("stackBox").innerHTML = d.stack.map(x =>
+        `<div class="card"><h3>${x.t}</h3><p>${x.d}</p></div>`
+      ).join("");
+
+      document.getElementById("projBox").innerHTML = d.projects.map(x =>
+        `<div class="card"><h3>${x.t}</h3><p>${x.d}</p><div class="tags">${x.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div></div>`
+      ).join("");
+
+      document.getElementById("enBtn").classList.toggle("active", lang === "en");
+      document.getElementById("tkBtn").classList.toggle("active", lang === "tk");
+    }
+
+    document.getElementById("enBtn").onclick = () => render("en");
+    document.getElementById("tkBtn").onclick = () => render("tk");
+    render("en");
+  </script>
+</body>
+</html>
