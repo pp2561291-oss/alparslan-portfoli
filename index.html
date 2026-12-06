@@ -1,371 +1,232 @@
 <!DOCTYPE html>
-<html lang="tk" class="dark">
+<html lang="tk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alparslan Myradow | Fullstack & 3D Developer</title>
-
-  <!-- Tailwind CSS Freýmwork (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            voidbg: '#050811',
-            cardbg: '#0b1220',
-            neonblue: '#38bdf8',
-            neongreen: '#22c55e',
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- TypeScript freýmwork (Babel Standalone + TS) -->
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 85% 14%, rgba(34, 197, 94, 0.14), transparent 36%),
+        #050811;
+    }
+    .card-panel {
+      display: none;
+    }
+    .card-box.open .card-panel {
+      display: block;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-voidbg text-slate-100 antialiased selection:bg-neonblue/30 selection:text-white">
+<body class="min-h-screen text-slate-100 antialiased selection:bg-sky-400/30 selection:text-white">
 
-  <div id="app"></div>
+  <header class="sticky top-0 z-50 border-b border-sky-400/20 bg-[#050811]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 overflow-x-auto px-4 py-3">
+      <a href="#top" class="flex shrink-0 items-center gap-2 text-sm font-bold text-white">
+        <span class="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 shadow-[0_0_10px_#38bdf8]"></span>
+        <span>Alparslan Myradow</span>
+      </a>
+      <nav class="flex items-center gap-4 text-xs sm:text-sm text-slate-400">
+        <a href="#cards" class="whitespace-nowrap hover:text-sky-400">Story</a>
+        <a href="#cards" class="whitespace-nowrap hover:text-sky-400">Journey</a>
+        <a href="#cards" class="whitespace-nowrap hover:text-sky-400">Toolkit</a>
+        <a href="#cards" class="whitespace-nowrap hover:text-sky-400">Workbench</a>
+        <a href="#cards" class="whitespace-nowrap hover:text-sky-400">GitHub</a>
+        <a href="#cards" class="whitespace-nowrap hover:text-sky-400">Find Me</a>
+        <a href="#cards" class="whitespace-nowrap hover:text-sky-400">Languages</a>
+        <a href="#cards" class="whitespace-nowrap hover:text-sky-400">Learning</a>
+        <a href="#cards" class="whitespace-nowrap hover:text-sky-400">Origins</a>
+        <a href="#cards" class="whitespace-nowrap hover:text-sky-400">Chat me</a>
+      </nav>
+    </div>
+  </header>
 
-  <script type="text/babel" data-presets="typescript">
-    // Seniň suratyňyň asyl faýl ady
-    const AVATAR_SRC: string = "./1794987572275.jpg";
+  <main id="top" class="mx-auto max-w-5xl px-4 pt-12 pb-20">
+    <section class="text-center">
+      <div class="mx-auto mb-5 h-44 w-44 rounded-full bg-gradient-to-tr from-sky-400 via-cyan-300 to-emerald-400 p-1 shadow-[0_0_32px_rgba(56,189,248,0.3)]">
+        <img
+          src="/1794987572275.jpg"
+          alt="Alparslan Myradow"
+          class="h-full w-full rounded-full object-cover object-top bg-[#0b1220]"
+        />
+      </div>
 
-    interface ProfileCard {
-      id: string;
-      icon: string;
-      title: string;
-      subtitle: string;
-      points: string[];
-      defaultOpen?: boolean;
-    }
+      <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        <span>Fullstack Web • 3D &amp; Blender • Open Source</span>
+      </div>
 
-    interface ProjectItem {
-      name: string;
-      desc: string;
-      stack: string;
-    }
+      <h1 class="mt-3 bg-gradient-to-r from-white via-sky-400 to-emerald-400 bg-clip-text text-3xl sm:text-5xl font-extrabold tracking-tight text-transparent">
+        Alparslan Myradow
+      </h1>
 
-    const navItems: string[] = [
-      "Story",
-      "Journey",
-      "Toolkit",
-      "Workbench",
-      "GitHub",
-      "Find Me",
-      "Languages",
-      "Learning",
-      "Origins",
-      "Chat me",
-    ];
+      <p class="mt-2 text-sm sm:text-base italic text-slate-400">
+        Fullstack Developer • JavaScript, TypeScript, React &amp; Interactive 3D Builder
+      </p>
 
-    const techStack: string[] = [
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Blender 3D",
-      "Git & GitHub",
-      "VS Code & CMD",
-    ];
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+        <a href="mailto:pp2561291@gmail.com" class="rounded-xl border border-sky-400/25 bg-[#0b1220] px-4 py-2 text-xs sm:text-sm font-semibold text-slate-100 transition hover:-translate-y-0.5 hover:border-sky-400">
+          ✉ Email
+        </a>
+        <a href="https://github.com/pp2561291-oss" target="_blank" rel="noopener" class="rounded-xl border border-emerald-400/40 bg-[#0b1220] px-4 py-2 text-xs sm:text-sm font-semibold text-emerald-200 transition hover:-translate-y-0.5 hover:border-emerald-400">
+          ⌥ GitHub
+        </a>
+        <a href="https://pp2561291-oss.github.io/alparslan-portfoli/" target="_blank" rel="noopener" class="rounded-xl border border-sky-400/25 bg-[#0b1220] px-4 py-2 text-xs sm:text-sm font-semibold text-slate-100 transition hover:-translate-y-0.5 hover:border-sky-400">
+          ◈ 3D Portfolio
+        </a>
+        <button type="button" onclick="setAllCards(true)" class="rounded-xl border border-sky-400/25 bg-[#0b1220] px-4 py-2 text-xs sm:text-sm font-semibold text-sky-300 transition hover:-translate-y-0.5 hover:border-sky-400">
+          ▾ Expand All
+        </button>
+        <span class="rounded-xl border border-slate-700/80 bg-[#0b1220] px-4 py-2 text-xs sm:text-sm font-medium text-slate-300">
+          📍 Mary, Turkmenistan
+        </span>
+      </div>
+    </section>
 
-    const projects: ProjectItem[] = [
-      {
-        name: "3D Developer Portfolio",
-        desc: "Interactive 3D-animated portfolio with bilingual support on GitHub Pages",
-        stack: "HTML5 • CSS3 • JS",
-      },
-      {
-        name: "Virtual Chemistry Lab",
-        desc: "Interactive virtual chemistry laboratory & reaction simulator for schools",
-        stack: "HTML5 • CSS3 • JS",
-      },
-      {
-        name: "My AI Robot",
-        desc: "Interactive 3D & AI robot companion concept focused on internal design",
-        stack: "Blender • JS / TS",
-      },
-      {
-        name: "Web Apps & Open Source",
-        desc: "Catalogs, schedule/booking web apps & merged HTML/CSS PRs",
-        stack: "HTML • CSS • JS • React",
-      },
-    ];
+    <section class="my-9 flex flex-wrap items-center justify-center gap-2.5 rounded-2xl border border-sky-400/20 bg-[#0b1220]/85 p-4 shadow-lg">
+      <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>HTML5</span>
+      <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>CSS3</span>
+      <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>Tailwind CSS</span>
+      <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>JavaScript</span>
+      <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>TypeScript</span>
+      <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>React</span>
+      <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>Blender 3D</span>
+      <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>Git &amp; GitHub</span>
+      <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>VS Code &amp; CMD</span>
+    </section>
 
-    const cards: ProfileCard[] = [
-      {
-        id: "story",
-        icon: "🎓",
-        title: "Story",
-        subtitle: "Who I am & how I build",
-        defaultOpen: true,
-        points: [
-          "Building practical web apps, 3D visuals, and interactive tools step by step.",
-          "Combining dark, blue, and green accents with clean, working code.",
-        ],
-      },
-      {
-        id: "journey",
-        icon: "🚀",
-        title: "Journey",
-        subtitle: "Milestones & steady progress",
-        defaultOpen: true,
-        points: [
-          "Built and deployed the 3D developer portfolio on GitHub Pages.",
-          "Maintaining daily commits and contributing open-source pull requests.",
-        ],
-      },
-      {
-        id: "toolkit",
-        icon: "</>",
-        title: "Toolkit",
-        subtitle: "Technologies & 3D tools",
-        points: [
-          "Web & Frontend: HTML5, CSS3, Tailwind CSS, JavaScript, TypeScript, React.",
-          "3D & Workflow: Blender 3D models, Git, GitHub, GitHub Desktop, VS Code.",
-        ],
-      },
-      {
-        id: "workbench",
-        icon: "📁",
-        title: "Workbench",
-        subtitle: "Shipped & active builds",
-        points: [
-          "Virtual Chemistry Lab: Interactive chemistry formulas & reactions for schools.",
-          "My AI Robot: Interactive 3D & AI companion concept with internal design focus.",
-        ],
-      },
-      {
-        id: "github",
-        icon: "⌥",
-        title: "GitHub",
-        subtitle: "My open source work",
-        points: [
-          "Active handle: pp2561291-oss with daily commits and HTML/CSS PR fixes.",
-          "Profile link: https://github.com/pp2561291-oss",
-        ],
-      },
-      {
-        id: "find-me",
-        icon: "🌐",
-        title: "Find Me",
-        subtitle: "Where you can reach me",
-        points: [
-          "Email: pp2561291@gmail.com",
-          "3D Portfolio: https://pp2561291-oss.github.io/alparslan-portfoli/",
-        ],
-      },
-      {
-        id: "languages",
-        icon: "🗣",
-        title: "Languages",
-        subtitle: "Human & programming languages",
-        points: [
-          "Spoken: Turkmen (native), English (technical & learning).",
-          "Code: TypeScript, JavaScript, HTML, CSS.",
-        ],
-      },
-      {
-        id: "learning",
-        icon: "⚡",
-        title: "Learning",
-        subtitle: "What I'm currently studying",
-        points: [
-          "Strengthening TypeScript, React, fullstack patterns, and Blender 3D modeling.",
-          "Typing code manually step by step for deep understanding.",
-        ],
-      },
-      {
-        id: "origins",
-        icon: "🧭",
-        title: "Origins",
-        subtitle: "Where my journey started",
-        points: [
-          "Driven by curiosity about how websites, 3D models, and apps work inside.",
-          "Growing through school classes, teacher collaboration, and real projects.",
-        ],
-      },
-      {
-        id: "chat-me",
-        icon: "💬",
-        title: "Chat me",
-        subtitle: "Send a direct message",
-        points: [
-          "Reach out for projects, collaboration, or feedback via pp2561291@gmail.com.",
-        ],
-      },
-    ];
-
-    const openSet = new Set<string>(
-      cards.filter((c) => c.defaultOpen).map((c) => c.id)
-    );
-
-    function toggleCard(id: string): void {
-      if (openSet.has(id)) {
-        openSet.delete(id);
-      } else {
-        openSet.add(id);
-      }
-      renderApp();
-    }
-
-    function renderApp(): void {
-      const root = document.getElementById("app");
-      if (!root) return;
-
-      root.innerHTML = `
-        <header class="sticky top-0 z-50 border-b border-neonblue/20 bg-voidbg/85 backdrop-blur-md">
-          <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 overflow-x-auto px-4 py-3">
-            <a href="#top" class="flex shrink-0 items-center gap-2 text-sm font-bold text-white">
-              <span class="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-neonblue to-neongreen shadow-[0_0_10px_#38bdf8]"></span>
-              <span>Alparslan Myradow</span>
-            </a>
-            <nav class="flex items-center gap-4 text-xs sm:text-sm text-slate-400">
-              ${navItems
-                .map(
-                  (item) =>
-                    `<a href="#cards" class="whitespace-nowrap transition hover:text-neonblue">${item}</a>`
-                )
-                .join("")}
-            </nav>
+    <section id="cards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <article class="card-box open cursor-pointer rounded-2xl border border-sky-400/40 bg-slate-900/90 p-5 shadow-lg transition hover:-translate-y-0.5 hover:border-sky-400" onclick="toggleBox(this)">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sm font-bold text-sky-400">🎓</div>
+            <div>
+              <h2 class="text-base font-bold text-white">Story</h2>
+              <p class="text-xs text-slate-400">Who I am &amp; how I build</p>
+            </div>
           </div>
-        </header>
+          <span class="box-sign font-mono text-xs text-emerald-400">−</span>
+        </div>
+        <div class="card-panel mt-4 border-t border-slate-800 pt-3 pl-12 text-sm text-slate-300">
+          <ul class="list-disc space-y-1.5">
+            <li>Building practical web interfaces, 3D concepts, and interactive educational tools step by step.</li>
+            <li>Combining dark void backgrounds with neon blue and green accents for a sharp modern look.</li>
+          </ul>
+        </div>
+      </article>
 
-        <main id="top" class="mx-auto max-w-5xl px-4 pt-12 pb-20">
-          <section class="text-center">
-            <div class="mx-auto mb-5 h-40 w-40 rounded-full bg-gradient-to-tr from-neonblue via-cyan-300 to-neongreen p-1 shadow-[0_0_32px_rgba(56,189,248,0.28)]">
-              <img
-                src="${AVATAR_SRC}"
-                alt="Alparslan Myradow"
-                class="h-full w-full rounded-full object-cover object-top bg-cardbg"
-              />
+      <article class="card-box open cursor-pointer rounded-2xl border border-sky-400/40 bg-slate-900/90 p-5 shadow-lg transition hover:-translate-y-0.5 hover:border-sky-400" onclick="toggleBox(this)">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sm font-bold text-sky-400">🚀</div>
+            <div>
+              <h2 class="text-base font-bold text-white">Journey</h2>
+              <p class="text-xs text-slate-400">Milestones &amp; steady progress</p>
             </div>
+          </div>
+          <span class="box-sign font-mono text-xs text-emerald-400">−</span>
+        </div>
+        <div class="card-panel mt-4 border-t border-slate-800 pt-3 pl-12 text-sm text-slate-300">
+          <ul class="list-disc space-y-1.5">
+            <li>Built and deployed the 3D developer portfolio on GitHub Pages.</li>
+            <li>Maintaining daily commits and resolving open-source HTML/CSS pull requests.</li>
+          </ul>
+        </div>
+      </article>
 
-            <h1 class="bg-gradient-to-r from-white via-neonblue to-neongreen bg-clip-text text-3xl sm:text-5xl font-extrabold tracking-tight text-transparent">
-              Alparslan Myradow
-            </h1>
-
-            <p class="mt-2 text-sm sm:text-base italic text-slate-400">
-              Fullstack Web Developer • TypeScript, JavaScript, React &amp; 3D Builder
-            </p>
-
-            <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-              <a href="mailto:pp2561291@gmail.com" class="rounded-xl border border-neonblue/25 bg-cardbg px-4 py-2 text-xs sm:text-sm font-semibold text-slate-100 transition hover:-translate-y-0.5 hover:border-neonblue">
-                ✉ Email
-              </a>
-              <a href="https://github.com/pp2561291-oss" target="_blank" rel="noopener" class="rounded-xl border border-neongreen/40 bg-cardbg px-4 py-2 text-xs sm:text-sm font-semibold text-emerald-200 transition hover:-translate-y-0.5 hover:border-neongreen">
-                ⌥ GitHub
-              </a>
-              <a href="https://pp2561291-oss.github.io/alparslan-portfoli/" target="_blank" rel="noopener" class="rounded-xl border border-neonblue/25 bg-cardbg px-4 py-2 text-xs sm:text-sm font-semibold text-slate-100 transition hover:-translate-y-0.5 hover:border-neonblue">
-                ◈ 3D Portfolio
-              </a>
-              <span class="rounded-xl border border-slate-700/80 bg-cardbg px-4 py-2 text-xs sm:text-sm font-medium text-slate-300">
-                📍 Mary, Turkmenistan
-              </span>
+      <article class="card-box cursor-pointer rounded-2xl border border-sky-400/20 bg-[#0b1220] p-5 shadow-lg transition hover:-translate-y-0.5 hover:border-sky-400" onclick="toggleBox(this)">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sm font-bold text-sky-400">&lt;/&gt;</div>
+            <div>
+              <h2 class="text-base font-bold text-white">Toolkit</h2>
+              <p class="text-xs text-slate-400">Technologies &amp; 3D tools</p>
             </div>
-          </section>
+          </div>
+          <span class="box-sign font-mono text-xs text-emerald-400">+</span>
+        </div>
+        <div class="card-panel mt-4 border-t border-slate-800 pt-3 pl-12 text-sm text-slate-300">
+          <ul class="list-disc space-y-1.5">
+            <li>Web &amp; Fullstack: HTML5, CSS3, Tailwind CSS, JavaScript, TypeScript, React.</li>
+            <li>3D &amp; Workflow: Blender 3D models, Git, GitHub, GitHub Desktop, VS Code.</li>
+          </ul>
+        </div>
+      </article>
 
-          <section class="my-9 flex flex-wrap items-center justify-center gap-2.5 rounded-2xl border border-neonblue/20 bg-cardbg/80 p-4">
-            ${techStack
-              .map(
-                (tech) => `
-                  <span class="rounded-full border border-neonblue/25 bg-slate-900/90 px-3.5 py-1.5 text-xs font-semibold text-slate-200">
-                    <span class="mr-1 text-neongreen">#</span>${tech}
-                  </span>
-                `
-              )
-              .join("")}
-          </section>
-
-          <section id="cards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${cards
-              .map((card) => {
-                const isOpen = openSet.has(card.id);
-                return `
-                  <article
-                    data-card-id="${card.id}"
-                    class="cursor-pointer rounded-2xl border ${
-                      isOpen ? "border-neonblue/50 bg-slate-900/90" : "border-neonblue/20 bg-cardbg"
-                    } p-5 shadow-lg transition hover:-translate-y-0.5 hover:border-neonblue"
-                  >
-                    <div class="flex items-center justify-between gap-3">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-neonblue/30 bg-neonblue/10 text-sm font-bold text-neonblue">
-                          ${card.icon}
-                        </div>
-                        <div>
-                          <h2 class="text-base font-bold text-white">${card.title}</h2>
-                          <p class="text-xs text-slate-400">${card.subtitle}</p>
-                        </div>
-                      </div>
-                      <span class="text-xs font-mono text-neongreen">${isOpen ? "−" : "+"}</span>
-                    </div>
-
-                    ${
-                      isOpen
-                        ? `
-                          <ul class="mt-4 space-y-1.5 border-t border-slate-800 pt-3 pl-12 text-sm text-slate-300 list-disc">
-                            ${card.points.map((pt) => `<li>${pt}</li>`).join("")}
-                          </ul>
-                        `
-                        : ""
-                    }
-                  </article>
-                `;
-              })
-              .join("")}
-          </section>
-
-          <section class="mt-10 rounded-2xl border border-neonblue/20 bg-cardbg p-5 shadow-lg">
-            <h2 class="mb-4 text-lg font-bold text-white">
-              🚀 Featured <span class="text-neonblue">Projects</span> &amp; <span class="text-neongreen">Builds</span>
-            </h2>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-sm">
-                <thead>
-                  <tr class="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
-                    <th class="py-2.5 pr-4">Project</th>
-                    <th class="py-2.5 pr-4">Description</th>
-                    <th class="py-2.5">Stack</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-800/80">
-                  ${projects
-                    .map(
-                      (p) => `
-                        <tr>
-                          <td class="py-3 pr-4 font-semibold text-white whitespace-nowrap">${p.name}</td>
-                          <td class="py-3 pr-4 text-slate-300">${p.desc}</td>
-                          <td class="py-3 text-xs font-mono text-neonblue whitespace-nowrap">${p.stack}</td>
-                        </tr>
-                      `
-                    )
-                    .join("")}
-                </tbody>
-              </table>
+      <article class="card-box cursor-pointer rounded-2xl border border-sky-400/20 bg-[#0b1220] p-5 shadow-lg transition hover:-translate-y-0.5 hover:border-sky-400" onclick="toggleBox(this)">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sm font-bold text-sky-400">📁</div>
+            <div>
+              <h2 class="text-base font-bold text-white">Workbench</h2>
+              <p class="text-xs text-slate-400">Shipped &amp; active builds</p>
             </div>
-          </section>
+          </div>
+          <span class="box-sign font-mono text-xs text-emerald-400">+</span>
+        </div>
+        <div class="card-panel mt-4 border-t border-slate-800 pt-3 pl-12 text-sm text-slate-300">
+          <ul class="list-disc space-y-1.5">
+            <li>Virtual Chemistry Lab: Interactive chemistry formulas &amp; reactions for schools.</li>
+            <li>My AI Robot: Interactive 3D &amp; AI companion concept focused on internal design.</li>
+          </ul>
+        </div>
+      </article>
 
-          <footer class="mt-12 text-center text-xs text-slate-400">
-            Alparslan Myradow • Built with TypeScript &amp; Tailwind CSS
-          </footer>
-        </main>
-      `;
+      <article class="card-box cursor-pointer rounded-2xl border border-sky-400/20 bg-[#0b1220] p-5 shadow-lg transition hover:-translate-y-0.5 hover:border-sky-400" onclick="toggleBox(this)">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sm font-bold text-sky-400">⌥</div>
+            <div>
+              <h2 class="text-base font-bold text-white">GitHub</h2>
+              <p class="text-xs text-slate-400">My open source work</p>
+            </div>
+          </div>
+          <span class="box-sign font-mono text-xs text-emerald-400">+</span>
+        </div>
+        <div class="card-panel mt-4 border-t border-slate-800 pt-3 pl-12 text-sm text-slate-300">
+          <ul class="list-disc space-y-1.5">
+            <li>Active account: pp2561291-oss with daily commits and HTML/CSS PR contributions.</li>
+            <li>Profile: https://github.com/pp2561291-oss</li>
+          </ul>
+        </div>
+      </article>
 
-      document.querySelectorAll<HTMLElement>("[data-card-id]").forEach((el) => {
-        el.addEventListener("click", () => {
-          const cardId = el.getAttribute("data-card-id");
-          if (cardId) toggleCard(cardId);
-        });
-      });
-    }
+      <article class="card-box cursor-pointer rounded-2xl border border-sky-400/20 bg-[#0b1220] p-5 shadow-lg transition hover:-translate-y-0.5 hover:border-sky-400" onclick="toggleBox(this)">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sm font-bold text-sky-400">🌐</div>
+            <div>
+              <h2 class="text-base font-bold text-white">Find Me</h2>
+              <p class="text-xs text-slate-400">Where you can reach me</p>
+            </div>
+          </div>
+          <span class="box-sign font-mono text-xs text-emerald-400">+</span>
+        </div>
+        <div class="card-panel mt-4 border-t border-slate-800 pt-3 pl-12 text-sm text-slate-300">
+          <ul class="list-disc space-y-1.5">
+            <li>Email: pp2561291@gmail.com</li>
+            <li>3D Portfolio: https://pp2561291-oss.github.io/alparslan-portfoli/</li>
+          </ul>
+        </div>
+      </article>
 
-    renderApp();
-  </script>
-</body>
-</html>
+      <article class="card-box cursor-pointer rounded-2xl border border-sky-400/20 bg-[#0b1220] p-5 shadow-lg transition hover:-translate-y-0.5 hover:border-sky-400" onclick="toggleBox(this)">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sm font-bold text-sky-400">🗣</div>
+            <div>
+              <h2 class="text-base font-bold text-white">Languages</h2>
+              <p class="text-xs text-slate-400">Human &amp; programming languages</p>
+            </div>
+          </div>
+          <span class="box-sign font-mono text-xs text-emerald-400">+</span>
+        </div>
+        <div class="card-panel mt-4 border-t border-slate-800 pt-3 pl-12 text-sm text-slate-300">
+          <ul class="list-disc space-y-1.5">
+            <li>Spoken: Turkmen (native), English (technical &amp; learning).</li>
+            <li>Code: TypeScript, JavaScript, HTML, CSS.</li>
+          </ul>
+        </div>
+      </article>
