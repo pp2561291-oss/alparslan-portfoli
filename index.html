@@ -6,231 +6,548 @@
   <title>Alparslan Myradow — Fullstack, 3D & Interactive Systems</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       background:
-        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(34, 197, 94, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.17), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(34, 197, 94, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.08), transparent 45%),
         #050811;
     }
-    .detail-box {
+    .detail-panel {
       display: none;
     }
-    .work-card.open .detail-box {
+    .project-item.open .detail-panel {
       display: block;
     }
   </style>
 </head>
 <body class="min-h-screen text-slate-100 antialiased selection:bg-sky-400/30 selection:text-white">
 
+  <!-- Ýokarky dolandyryş zolagy -->
   <header class="sticky top-0 z-50 border-b border-sky-400/20 bg-[#050811]/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 overflow-x-auto px-4 py-3">
       <a href="#top" class="flex shrink-0 items-center gap-2.5 text-sm font-bold tracking-wide text-white">
-        <span class="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 shadow-[0_0_10px_#38bdf8]"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 shadow-[0_0_12px_#38bdf8]"></span>
         <span>Alparslan Myradow</span>
+        <span class="hidden sm:inline rounded-md border border-sky-400/25 bg-sky-400/10 px-2 py-0.5 font-mono text-[11px] text-sky-300">
+          TS • JS • Tailwind
+        </span>
       </a>
-      <nav class="flex items-center gap-4 text-xs sm:text-sm text-slate-400">
-        <a href="#builds" class="whitespace-nowrap hover:text-sky-400">Taslamalar</a>
-        <a href="#method" class="whitespace-nowrap hover:text-sky-400">Iş usuly</a>
-        <a href="#stack" class="whitespace-nowrap hover:text-emerald-400">Tehnologiýalar</a>
-        <a href="#contact" class="whitespace-nowrap hover:text-sky-400">Aragatnaşyk</a>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs lg:text-sm text-slate-400">
+        <a href="#projects" class="whitespace-nowrap hover:text-sky-400" data-i18n="navProjects">Taslamalar</a>
+        <a href="#workflow" class="whitespace-nowrap hover:text-emerald-400" data-i18n="navWorkflow">Iş usuly</a>
+        <a href="#stack" class="whitespace-nowrap hover:text-sky-400" data-i18n="navStack">Tehnologiýalar</a>
+        <a href="#contact" class="whitespace-nowrap hover:text-emerald-400" data-i18n="navContact">Aragatnaşyk</a>
       </nav>
+
+      <!-- 3 dil düwmesi -->
+      <div class="flex shrink-0 items-center gap-1 rounded-xl border border-slate-700/80 bg-[#0b1220] p-1 text-xs font-bold">
+        <button type="button" data-lang="tk" onclick="switchLang('tk')" class="lang-btn rounded-lg bg-gradient-to-r from-sky-400 to-emerald-400 px-2.5 py-1 text-slate-950">
+          TK
+        </button>
+        <button type="button" data-lang="ru" onclick="switchLang('ru')" class="lang-btn rounded-lg px-2.5 py-1 text-slate-300 hover:text-white">
+          RU
+        </button>
+        <button type="button" data-lang="en" onclick="switchLang('en')" class="lang-btn rounded-lg px-2.5 py-1 text-slate-300 hover:text-white">
+          EN
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="top" class="mx-auto max-w-6xl px-4 pt-12 pb-20">
+  <main id="top" class="mx-auto max-w-6xl px-4 pt-10 pb-20">
 
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-sky-400/20 bg-[#0b1220]/90 p-6 sm:p-8 shadow-2xl">
-      <div class="lg:col-span-4 flex flex-col items-center text-center">
-        <div class="h-44 w-44 rounded-full bg-gradient-to-tr from-sky-400 via-cyan-300 to-emerald-400 p-1 shadow-[0_0_32px_rgba(56,189,248,0.3)]">
-          <img
-            src="./1794987572275.jpg"
-            alt="Alparslan Myradow"
-            class="h-full w-full rounded-full object-cover object-top bg-[#050811]"
-          />
-        </div>
-        <span class="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+    <!-- Baş sahypa: suratsyz, ýokary derejeli tipografiýa we görkezijiler -->
+    <section class="relative overflow-hidden rounded-3xl border border-sky-400/25 bg-[#0b1220]/90 p-6 sm:p-10 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-400/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
           <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-          Mary, Türkmenistan • 17 ýaş
+          <span data-i18n="locationBadge">Mary, Türkmenistan • 17 ýaş</span>
+        </span>
+        <span class="font-mono text-xs text-slate-400" data-i18n="handleTag">
+          Alpy • Alpy Codex • Alpy Traider
         </span>
       </div>
 
-      <div class="lg:col-span-8 text-center lg:text-left">
-        <p class="text-xs font-mono uppercase tracking-widest text-sky-400">
-          Alpy / Alpy Codex • Fullstack Web • Blender 3D • Open Source
-        </p>
-        <h1 class="mt-2 bg-gradient-to-r from-white via-sky-400 to-emerald-400 bg-clip-text text-3xl sm:text-5xl font-extrabold tracking-tight text-transparent">
-          Alparslan Myradow
-        </h1>
-        <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Mekdep okuwçysy we özbaşdak işläp düzüji. Hakyky meseleleri çözýän web ulgamlary,
-          interaktiw okuw programmalary, 3D robot modelleri we gündelik GitHub goşantlary
-          bilen meşgullanýaryn. Kody ädimme-ädim, öz elim bilen ýazyp öwrenmegi we
-          her taslamany işläp duran netijä ýetirmegi ileri tutýaryn.
-        </p>
-
-        <div class="mt-6 flex flex-wrap justify-center lg:justify-start gap-2.5">
-          <a href="mailto:pp2561291@gmail.com" class="rounded-xl border border-sky-400/30 bg-slate-900 px-4 py-2 text-xs sm:text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-sky-400">
-            ✉ pp2561291@gmail.com
-          </a>
-          <a href="https://github.com/pp2561291-oss" target="_blank" rel="noopener" class="rounded-xl border border-emerald-400/40 bg-slate-900 px-4 py-2 text-xs sm:text-sm font-semibold text-emerald-300 transition hover:-translate-y-0.5 hover:border-emerald-400">
-            ⌥ GitHub (pp2561291-oss)
-          </a>
-          <button type="button" onclick="toggleAll(true)" class="rounded-xl border border-sky-400/25 bg-[#050811] px-4 py-2 text-xs sm:text-sm font-semibold text-sky-300 transition hover:border-sky-400">
-            ▾ Ählisini aç
-          </button>
-          <button type="button" onclick="toggleAll(false)" class="rounded-xl border border-slate-700 bg-[#050811] px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 transition hover:border-slate-500">
-            ▴ Ählisini ýap
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section id="builds" class="mt-12">
-      <div class="mb-5 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p class="text-xs font-mono uppercase tracking-wider text-emerald-400">Hakyky işlerim</p>
-          <h2 class="text-2xl font-bold text-white">Döreden we işläp düzýän taslamalarym</h2>
-        </div>
-        <span class="text-xs text-slate-400">Giňişleýin maglumat üçin karta basyň</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-        <article class="work-card open cursor-pointer rounded-2xl border border-sky-400/40 bg-slate-900/90 p-5 shadow-lg transition hover:border-sky-400" onclick="flipCard(this)">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span class="rounded-md bg-sky-400/10 px-2.5 py-0.5 text-xs font-mono text-sky-400">Okuw &amp; Ylym</span>
-              <h3 class="mt-2 text-lg font-bold text-white">Wirtual Himiýa Barlaghanasy</h3>
-              <p class="text-xs text-slate-400">Mugallym bilen bilelikde döredilýän mekdep barlaghanasy</p>
-            </div>
-            <span class="sign font-mono text-sm text-emerald-400">−</span>
-          </div>
-          <div class="detail-box mt-4 border-t border-slate-800 pt-3 text-sm text-slate-300 space-y-2">
-            <p>Fiziki himiýa enjamlary ýetmeýän mekdepler üçin interaktiw himiki formulalar we reaksiýalar simenýäni.</p>
-            <p class="text-xs text-sky-300">Maksat: Google Play arkaly okuwçylara elýeterli etmek we programmanyň içinde awtorlyk adyny ýerleşdirmek.</p>
-          </div>
-        </article>
-
-        <article class="work-card open cursor-pointer rounded-2xl border border-sky-400/40 bg-slate-900/90 p-5 shadow-lg transition hover:border-sky-400" onclick="flipCard(this)">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span class="rounded-md bg-emerald-400/10 px-2.5 py-0.5 text-xs font-mono text-emerald-400">Blender 3D &amp; GDD</span>
-              <h3 class="mt-2 text-lg font-bold text-white">3D Robot Ýoldaş Konsepsiýasy</h3>
-              <p class="text-xs text-slate-400">Gök, ýaşyl, ak äheňli 3D model we içki dizaýn özeni</p>
-            </div>
-            <span class="sign font-mono text-sm text-emerald-400">−</span>
-          </div>
-          <div class="detail-box mt-4 border-t border-slate-800 pt-3 text-sm text-slate-300 space-y-2">
-            <p>Blender-de döredilen 3D robot häsiýeti, AI nyşany we oýun dizaýny resminamasy (GDD).</p>
-            <p class="text-xs text-emerald-300">Tapawudy: Ýönekeý gepleşýän oýunlardan esasy ösüşi — robotyň içki gurluşynyň we dizaýnynyň çuň işlenmegi.</p>
-          </div>
-        </article>
-
-        <article class="work-card cursor-pointer rounded-2xl border border-sky-400/20 bg-[#0b1220] p-5 shadow-lg transition hover:border-sky-400" onclick="flipCard(this)">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span class="rounded-md bg-sky-400/10 px-2.5 py-0.5 text-xs font-mono text-sky-400">Web ulgamlar</span>
-              <h3 class="mt-2 text-lg font-bold text-white">Nazar Market, Sohbet Barber &amp; Ejegul Teacher’s</h3>
-              <p class="text-xs text-slate-400">Hakyky hyzmatlar üçin katalog, ýazylma we sapak tertibi</p>
-            </div>
-            <span class="sign font-mono text-sm text-emerald-400">+</span>
-          </div>
-          <div class="detail-box mt-4 border-t border-slate-800 pt-3 text-sm text-slate-300 space-y-2">
-            <p><strong>Nazar Market:</strong> Admin dolandyryşy bolan onlaýn azyk katalogy.</p>
-            <p><strong>Sohbet Barber:</strong> Hyzmat bahalary we sagatlyk ýazylma web sahypasy.</p>
-            <p><strong>Ejegul Teacher’s:</strong> Oba mugallymynyň başlangyç toparlary üçin mugallym we okuwçy tertip ulgamy.</p>
-          </div>
-        </article>
-
-        <article class="work-card cursor-pointer rounded-2xl border border-sky-400/20 bg-[#0b1220] p-5 shadow-lg transition hover:border-sky-400" onclick="flipCard(this)">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span class="rounded-md bg-emerald-400/10 px-2.5 py-0.5 text-xs font-mono text-emerald-400">GitHub &amp; Open Source</span>
-              <h3 class="mt-2 text-lg font-bold text-white">Gündelik Kommitler we Açyk Çeşme PR-lar</h3>
-              <p class="text-xs text-slate-400">HTML/CSS meselelerini çözmek we pull request birikdirmek</p>
-            </div>
-            <span class="sign font-mono text-sm text-emerald-400">+</span>
-          </div>
-          <div class="detail-box mt-4 border-t border-slate-800 pt-3 text-sm text-slate-300 space-y-2">
-            <p>Açyk çeşme ammarlarynda HTML we CSS boýunça meseleleri tapyp düzetmek we PR-lary üstünlikli birikdirmek.</p>
-            <p class="text-xs text-sky-300">Her gün yzygiderli kommit ugratmak we Git / GitHub iş akymyny berkitmek.</p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section id="method" class="mt-12 rounded-2xl border border-sky-400/20 bg-[#0b1220] p-6 shadow-lg">
-      <h2 class="text-xl font-bold text-white">Nädip işleýärin we öwrenýärin?</h2>
-      <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-300">
-        <div class="rounded-xl border border-slate-800 bg-[#050811]/80 p-4">
-          <div class="font-bold text-sky-400">1. El bilen, ädimme-ädim</div>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
-            Her mowzugy birbada, awto-doldurma daşyndan, kody öz elim bilen ýazyp düşünýärin.
-          </p>
-        </div>
-        <div class="rounded-xl border border-slate-800 bg-[#050811]/80 p-4">
-          <div class="font-bold text-emerald-400">2. Maksat — JavaScript &amp; Fullstack</div>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
-            HTML5, CSS3, Tailwind CSS, JavaScript, TypeScript we React arkaly doly işläp duran interfeýsler döredýärin.
-          </p>
-        </div>
-        <div class="rounded-xl border border-slate-800 bg-[#050811]/80 p-4">
-          <div class="font-bold text-sky-400">3. Mugallym we tejribe</div>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
-            Mugallymym bilen maslahatlaşyp, kodlary we taslamalary barlap, açyk çeşmä goşant goşýaryn.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="stack" class="mt-10 rounded-2xl border border-sky-400/20 bg-[#0b1220]/85 p-5 shadow-lg">
-      <h2 class="mb-3 text-base font-bold text-white">Ulanýan we öwrenýän gurallarym</h2>
-      <div class="flex flex-wrap gap-2">
-        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1 text-xs font-semibold text-slate-200"><span class="text-emerald-400">#</span>HTML5</span>
-        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1 text-xs font-semibold text-slate-200"><span class="text-emerald-400">#</span>CSS3</span>
-        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1 text-xs font-semibold text-slate-200"><span class="text-emerald-400">#</span>Tailwind CSS</span>
-        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1 text-xs font-semibold text-slate-200"><span class="text-emerald-400">#</span>JavaScript</span>
-        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1 text-xs font-semibold text-slate-200"><span class="text-emerald-400">#</span>TypeScript</span>
-        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1 text-xs font-semibold text-slate-200"><span class="text-emerald-400">#</span>React</span>
-        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1 text-xs font-semibold text-slate-200"><span class="text-emerald-400">#</span>Blender 3D</span>
-        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1 text-xs font-semibold text-slate-200"><span class="text-emerald-400">#</span>Git &amp; GitHub</span>
-        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1 text-xs font-semibold text-slate-200"><span class="text-emerald-400">#</span>VS Code &amp; CMD</span>
-      </div>
-    </section>
-
-    <section id="contact" class="mt-10 rounded-2xl border border-emerald-400/25 bg-[#0b1220] p-6 text-center shadow-lg">
-      <h2 class="text-xl font-bold text-white">Habarlaşmak we hyzmatdaşlyk</h2>
-      <p class="mt-1.5 text-sm text-slate-400">
-        Taslamalar, okuw ulgamlary ýa-da açyk çeşme boýunça ýüz tutup bilersiňiz.
+      <p class="mt-5 font-mono text-xs uppercase tracking-widest text-sky-400" data-i18n="eyebrow">
+        FULLSTACK WEB • TYPESCRIPT &amp; JAVASCRIPT • BLENDER 3D • OPEN SOURCE
       </p>
-      <div class="mt-4 flex flex-wrap justify-center gap-3 text-sm">
-        <a href="mailto:pp2561291@gmail.com" class="rounded-xl bg-sky-400/15 border border-sky-400/40 px-4 py-2 font-semibold text-sky-300 hover:bg-sky-400/25">
+
+      <h1 class="mt-2 bg-gradient-to-r from-white via-sky-400 to-emerald-400 bg-clip-text text-4xl sm:text-6xl font-extrabold tracking-tight text-transparent">
+        Alparslan Myradow
+      </h1>
+
+      <p class="mt-3 text-base sm:text-xl font-semibold text-slate-200" data-i18n="roleLine">
+        Web &amp; Interaktiw Ulgamlar Işläp Düzüjisi • 3D Robot we Okuw Taslamalary
+      </p>
+
+      <p class="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-slate-300" data-i18n="heroBio">
+        Mekdep okuwçysy we özbaşdak işläp düzüji. Hakyky durmuşdaky meseleleri çözýän web ulgamlary,
+        interaktiw himiýa barlaghanasy, Blender 3D robot konsepsiýalary we gündelik GitHub goşantlary
+        bilen işleýärin. Kody ädimme-ädim, öz elim bilen ýazyp öwrenmegi ileri tutýaryn.
+      </p>
+
+      <!-- Esasy düwmeler -->
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="https://github.com/pp2561291-oss" target="_blank" rel="noopener" class="rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 shadow-lg transition hover:-translate-y-0.5">
+          ⌥ GitHub (pp2561291-oss)
+        </a>
+        <button type="button" onclick="copyEmail()" class="rounded-xl border border-sky-400/35 bg-slate-900 px-4 py-2.5 text-xs sm:text-sm font-semibold text-sky-300 transition hover:-translate-y-0.5 hover:border-sky-400">
+          ✉ <span id="copyEmailLabel" data-i18n="copyEmailBtn">Poçtany göçür: pp2561291@gmail.com</span>
+        </button>
+        <button type="button" onclick="setAllCards(true)" class="rounded-xl border border-slate-700 bg-[#050811] px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-200 transition hover:border-emerald-400">
+          ▾ <span data-i18n="expandAllBtn">Ählisini aç</span>
+        </button>
+        <button type="button" onclick="setAllCards(false)" class="rounded-xl border border-slate-700 bg-[#050811] px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 transition hover:border-slate-500">
+          ▴ <span data-i18n="collapseAllBtn">Ählisini ýap</span>
+        </button>
+      </div>
+
+      <!-- Gysga sanlar / görkezijiler -->
+      <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-slate-800/90 pt-6">
+        <div class="rounded-2xl border border-slate-800 bg-[#050811]/85 p-4">
+          <div class="font-mono text-xl font-extrabold text-sky-400">3D + AI</div>
+          <div class="mt-1 text-xs text-slate-400" data-i18n="stat1">Blender robot &amp; içki dizaýn</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-[#050811]/85 p-4">
+          <div class="font-mono text-xl font-extrabold text-emerald-400">EduLab</div>
+          <div class="mt-1 text-xs text-slate-400" data-i18n="stat2">Wirtual himiýa barlaghanasy</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-[#050811]/85 p-4">
+          <div class="font-mono text-xl font-extrabold text-sky-400">Daily</div>
+          <div class="mt-1 text-xs text-slate-400" data-i18n="stat3">GitHub kommitler &amp; PR-lar</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-[#050811]/85 p-4">
+          <div class="font-mono text-xl font-extrabold text-emerald-400">TK / RU / EN</div>
+          <div class="mt-1 text-xs text-slate-400" data-i18n="stat4">3 dilde interfeýs goldawy</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Taslamalar bölümi + süzgüç düwmeleri -->
+    <section id="projects" class="mt-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-emerald-400" data-i18n="projectsEyebrow">
+            REAL TASLAMALAR WE IŞLER
+          </p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white" data-i18n="projectsTitle">
+            Döreden we işläp düzýän taslamalarym
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-[#0b1220] p-1 text-xs font-semibold">
+          <button type="button" data-filter="all" onclick="filterProjects('all')" class="filter-btn rounded-lg bg-sky-400/20 px-3 py-1.5 text-sky-300" data-i18n="filterAll">
+            Ählisi
+          </button>
+          <button type="button" data-filter="web" onclick="filterProjects('web')" class="filter-btn rounded-lg px-3 py-1.5 text-slate-300 hover:text-white" data-i18n="filterWeb">
+            Web &amp; Okuw
+          </button>
+          <button type="button" data-filter="3d" onclick="filterProjects('3d')" class="filter-btn rounded-lg px-3 py-1.5 text-slate-300 hover:text-white" data-i18n="filter3d">
+            3D &amp; GDD
+          </button>
+          <button type="button" data-filter="oss" onclick="filterProjects('oss')" class="filter-btn rounded-lg px-3 py-1.5 text-slate-300 hover:text-white" data-i18n="filterOss">
+            GitHub &amp; PR
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- 1. Wirtual Himiýa Barlaghanasy -->
+        <article data-category="web" class="project-item open cursor-pointer rounded-2xl border border-sky-400/40 bg-[#0b1220] p-5 shadow-lg transition hover:border-sky-400" onclick="toggleCard(this)">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="rounded-md bg-sky-400/10 px-2.5 py-0.5 font-mono text-xs text-sky-400" data-i18n="p1Tag">Okuw &amp; Ylym</span>
+              <h3 class="mt-2 text-lg font-bold text-white" data-i18n="p1Title">Wirtual Himiýa Barlaghanasy</h3>
+              <p class="text-xs text-slate-400" data-i18n="p1Sub">Mugallym bilen bilelikde döredilýän mekdep ulgamy</p>
+            </div>
+            <span class="card-sign font-mono text-base text-emerald-400">−</span>
+          </div>
+          <div class="detail-panel mt-4 border-t border-slate-800 pt-3 text-sm text-slate-300 space-y-2">
+            <p data-i18n="p1Desc">
+              Fiziki himiýa enjamlary ýetmeýän mekdepler üçin interaktiw himiki formulalar we reaksiýalar ulgamy.
+            </p>
+            <p class="text-xs text-sky-300" data-i18n="p1Goal">
+              Maksat: Google Play arkaly elýeterli etmek we programmanyň içinde Alparslan Myradow adyny ýerleşdirmek.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. 3D Robot Ýoldaş Konsepsiýasy -->
+        <article data-category="3d" class="project-item open cursor-pointer rounded-2xl border border-emerald-400/35 bg-[#0b1220] p-5 shadow-lg transition hover:border-emerald-400" onclick="toggleCard(this)">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="rounded-md bg-emerald-400/10 px-2.5 py-0.5 font-mono text-xs text-emerald-400" data-i18n="p2Tag">Blender 3D &amp; GDD</span>
+              <h3 class="mt-2 text-lg font-bold text-white" data-i18n="p2Title">3D Robot Ýoldaş Konsepsiýasy</h3>
+              <p class="text-xs text-slate-400" data-i18n="p2Sub">Gök, ýaşyl, ak äheňli 3D model we içki gurluş özeni</p>
+            </div>
+            <span class="card-sign font-mono text-base text-emerald-400">−</span>
+          </div>
+          <div class="detail-panel mt-4 border-t border-slate-800 pt-3 text-sm text-slate-300 space-y-2">
+            <p data-i18n="p2Desc">
+              Blender-de döredilen 3D robot häsiýeti, AI nyşany we oýun dizaýny resminamasy (GDD).
+            </p>
+            <p class="text-xs text-emerald-300" data-i18n="p2Goal">
+              Esasy aýratynlygy: Adaty gepleşýän oýunlardan tapawutlylykda robotyň içki dizaýnynyň çuň işlenmegi.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. Nazar Market, Sohbet Barber & Ejegul Teacher's -->
+        <article data-category="web" class="project-item cursor-pointer rounded-2xl border border-sky-400/20 bg-[#0b1220] p-5 shadow-lg transition hover:border-sky-400" onclick="toggleCard(this)">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="rounded-md bg-sky-400/10 px-2.5 py-0.5 font-mono text-xs text-sky-400" data-i18n="p3Tag">Web ulgamlar</span>
+              <h3 class="mt-2 text-lg font-bold text-white" data-i18n="p3Title">Nazar Market, Sohbet Barber &amp; Ejegul Teacher’s</h3>
+              <p class="text-xs text-slate-400" data-i18n="p3Sub">Söwda katalogy, ýazylma ulgamy we sapak tertibi</p>
+            </div>
+            <span class="card-sign font-mono text-base text-emerald-400">+</span>
+          </div>
+          <div class="detail-panel mt-4 border-t border-slate-800 pt-3 text-sm text-slate-300 space-y-2">
+            <p data-i18n="p3Item1">Nazar Market: Admin dolandyryşy bolan onlaýn azyk katalogy.</p>
+            <p data-i18n="p3Item2">Sohbet Barber: Hyzmat bahalary we sagatlyk ýazylma sahypasy.</p>
+            <p data-i18n="p3Item3">Ejegul Teacher’s: Başlangyç toparlar üçin mugallym we okuwçy sapak tertibi ulgamy.</p>
+          </div>
+        </article>
+
+        <!-- 4. Açyk çeşme we gündelik GitHub -->
+        <article data-category="oss" class="project-item cursor-pointer rounded-2xl border border-sky-400/20 bg-[#0b1220] p-5 shadow-lg transition hover:border-sky-400" onclick="toggleCard(this)">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="rounded-md bg-emerald-400/10 px-2.5 py-0.5 font-mono text-xs text-emerald-400" data-i18n="p4Tag">GitHub &amp; Open Source</span>
+              <h3 class="mt-2 text-lg font-bold text-white" data-i18n="p4Title">Gündelik Kommitler we Birikdirilen PR-lar</h3>
+              <p class="text-xs text-slate-400" data-i18n="p4Sub">HTML/CSS meselelerini çözmek we yzygiderli ösüş</p>
+            </div>
+            <span class="card-sign font-mono text-base text-emerald-400">+</span>
+          </div>
+          <div class="detail-panel mt-4 border-t border-slate-800 pt-3 text-sm text-slate-300 space-y-2">
+            <p data-i18n="p4Desc">
+              Açyk çeşme taslamalarynda HTML we CSS boýunça meseleleri tapyp düzetmek we Pull Request-leri birikdirmek.
+            </p>
+            <p class="text-xs text-sky-300" data-i18n="p4Goal">
+              Her gün yzygiderli kommitler arkaly Git we GitHub iş akymyny berkeltmek.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Iş usuly -->
+    <section id="workflow" class="mt-12 rounded-2xl border border-sky-400/20 bg-[#0b1220] p-6 shadow-lg">
+      <h2 class="text-xl sm:text-2xl font-bold text-white" data-i18n="workflowTitle">
+        Nädip işleýärin we öwrenýärin?
+      </h2>
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-300">
+        <div class="rounded-xl border border-slate-800 bg-[#050811]/85 p-4">
+          <div class="font-bold text-sky-400" data-i18n="w1Title">1. El bilen, ädimme-ädim</div>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-300" data-i18n="w1Desc">
+            Her mowzugy birbada, awto-doldurma daşyndan, kody öz elim bilen ýazyp doly düşünýärin.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#050811]/85 p-4">
+          <div class="font-bold text-emerald-400" data-i18n="w2Title">2. TypeScript, JS &amp; Tailwind</div>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-300" data-i18n="w2Desc">
+            Arassa interfeýs, süzgüçler, köp dilli dolandyryş we ygtybarly logika bilen işleýän ulgamlar gurýaryn.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#050811]/85 p-4">
+          <div class="font-bold text-sky-400" data-i18n="w3Title">3. Mugallym we tejribe</div>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-300" data-i18n="w3Desc">
+            Mugallymym bilen bilelikde taslamalary kämilleşdirip, real okuw we jemgyýetçilik peýdasyny göz öňünde tutýaryn.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tehnologiýalar -->
+    <section id="stack" class="mt-10 rounded-2xl border border-sky-400/20 bg-[#0b1220]/90 p-6 shadow-lg">
+      <h2 class="mb-4 text-lg font-bold text-white" data-i18n="stackTitle">
+        Tehnologiýalar we iş gurallary
+      </h2>
+      <div class="flex flex-wrap gap-2">
+        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>TypeScript</span>
+        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>JavaScript</span>
+        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>Tailwind CSS</span>
+        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>HTML5</span>
+        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>CSS3</span>
+        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>React</span>
+        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>Blender 3D</span>
+        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>Git &amp; GitHub</span>
+        <span class="rounded-full border border-sky-400/25 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200"><span class="mr-1 text-emerald-400">#</span>VS Code &amp; CMD</span>
+      </div>
+    </section>
+
+    <!-- Aragatnaşyk -->
+    <section id="contact" class="mt-10 rounded-2xl border border-emerald-400/25 bg-[#0b1220] p-6 text-center shadow-lg">
+      <h2 class="text-xl sm:text-2xl font-bold text-white" data-i18n="contactTitle">
+        Habarlaşmak we hyzmatdaşlyk
+      </h2>
+      <p class="mt-1.5 text-sm text-slate-400" data-i18n="contactSub">
+        Taslamalar, okuw ulgamlary ýa-da açyk çeşme goşandy boýunça ýüz tutup bilersiňiz.
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3 text-sm">
+        <a href="mailto:pp2561291@gmail.com" class="rounded-xl border border-sky-400/40 bg-sky-400/15 px-4 py-2 font-semibold text-sky-300 hover:bg-sky-400/25">
           pp2561291@gmail.com
         </a>
-        <a href="https://github.com/pp2561291-oss" target="_blank" rel="noopener" class="rounded-xl bg-emerald-400/15 border border-emerald-400/40 px-4 py-2 font-semibold text-emerald-300 hover:bg-emerald-400/25">
+        <a href="https://github.com/pp2561291-oss" target="_blank" rel="noopener" class="rounded-xl border border-emerald-400/40 bg-emerald-400/15 px-4 py-2 font-semibold text-emerald-300 hover:bg-emerald-400/25">
           github.com/pp2561291-oss
         </a>
       </div>
     </section>
 
-    <footer class="mt-12 text-center text-xs text-slate-500">
-      Alparslan Myradow • Mary, Türkmenistan
+    <footer class="mt-12 text-center text-xs text-slate-500" data-i18n="footerText">
+      Alparslan Myradow • Mary, Türkmenistan • TypeScript, JavaScript &amp; Tailwind CSS
     </footer>
   </main>
 
   <script>
-    function flipCard(card) {
-      card.classList.toggle("open");
-      const sign = card.querySelector(".sign");
-      if (sign) sign.textContent = card.classList.contains("open") ? "−" : "+";
-    }
-    function toggleAll(openState) {
-      document.querySelectorAll(".work-card").forEach((card) => {
-        card.classList.toggle("open", openState);
-        const sign = card.querySelector(".sign");
-        if (sign) sign.textContent = openState ? "−" : "+";
+    const DICT = {
+      tk: {
+        htmlLang: "tk",
+        navProjects: "Taslamalar",
+        navWorkflow: "Iş usuly",
+        navStack: "Tehnologiýalar",
+        navContact: "Aragatnaşyk",
+        locationBadge: "Mary, Türkmenistan • 17 ýaş",
+        handleTag: "Alpy • Alpy Codex • Alpy Traider",
+        eyebrow: "FULLSTACK WEB • TYPESCRIPT & JAVASCRIPT • BLENDER 3D • OPEN SOURCE",
+        roleLine: "Web & Interaktiw Ulgamlar Işläp Düzüjisi • 3D Robot we Okuw Taslamalary",
+        heroBio: "Mekdep okuwçysy we özbaşdak işläp düzüji. Hakyky durmuşdaky meseleleri çözýän web ulgamlary, interaktiw himiýa barlaghanasy, Blender 3D robot konsepsiýalary we gündelik GitHub goşantlary bilen işleýärin. Kody ädimme-ädim, öz elim bilen ýazyp öwrenmegi ileri tutýaryn.",
+        copyEmailBtn: "Poçtany göçür: pp2561291@gmail.com",
+        copiedEmail: "Göçürildi: pp2561291@gmail.com",
+        expandAllBtn: "Ählisini aç",
+        collapseAllBtn: "Ählisini ýap",
+        stat1: "Blender robot & içki dizaýn",
+        stat2: "Wirtual himiýa barlaghanasy",
+        stat3: "GitHub kommitler & PR-lar",
+        stat4: "3 dilde interfeýs goldawy",
+        projectsEyebrow: "REAL TASLAMALAR WE IŞLER",
+        projectsTitle: "Döreden we işläp düzýän taslamalarym",
+        filterAll: "Ählisi",
+        filterWeb: "Web & Okuw",
+        filter3d: "3D & GDD",
+        filterOss: "GitHub & PR",
+        p1Tag: "Okuw & Ylym",
+        p1Title: "Wirtual Himiýa Barlaghanasy",
+        p1Sub: "Mugallym bilen bilelikde döredilýän mekdep ulgamy",
+        p1Desc: "Fiziki himiýa enjamlary ýetmeýän mekdepler üçin interaktiw himiki formulalar we reaksiýalar ulgamy.",
+        p1Goal: "Maksat: Google Play arkaly elýeterli etmek we programmanyň içinde Alparslan Myradow adyny ýerleşdirmek.",
+        p2Tag: "Blender 3D & GDD",
+        p2Title: "3D Robot Ýoldaş Konsepsiýasy",
+        p2Sub: "Gök, ýaşyl, ak äheňli 3D model we içki gurluş özeni",
+        p2Desc: "Blender-de döredilen 3D robot häsiýeti, AI nyşany we oýun dizaýny resminamasy (GDD).",
+        p2Goal: "Esasy aýratynlygy: Adaty gepleşýän oýunlardan tapawutlylykda robotyň içki dizaýnynyň çuň işlenmegi.",
+        p3Tag: "Web ulgamlar",
+        p3Title: "Nazar Market, Sohbet Barber & Ejegul Teacher’s",
+        p3Sub: "Söwda katalogy, ýazylma ulgamy we sapak tertibi",
+        p3Item1: "Nazar Market: Admin dolandyryşy bolan onlaýn azyk katalogy.",
+        p3Item2: "Sohbet Barber: Hyzmat bahalary we sagatlyk ýazylma sahypasy.",
+        p3Item3: "Ejegul Teacher’s: Başlangyç toparlar üçin mugallym we okuwçy sapak tertibi ulgamy.",
+        p4Tag: "GitHub & Open Source",
+        p4Title: "Gündelik Kommitler we Birikdirilen PR-lar",
+        p4Sub: "HTML/CSS meselelerini çözmek we yzygiderli ösüş",
+        p4Desc: "Açyk çeşme taslamalarynda HTML we CSS boýunça meseleleri tapyp düzetmek we Pull Request-leri birikdirmek.",
+        p4Goal: "Her gün yzygiderli kommitler arkaly Git we GitHub iş akymyny berkeltmek.",
+        workflowTitle: "Nädip işleýärin we öwrenýärin?",
+        w1Title: "1. El bilen, ädimme-ädim",
+        w1Desc: "Her mowzugy birbada, awto-doldurma daşyndan, kody öz elim bilen ýazyp doly düşünýärin.",
+        w2Title: "2. TypeScript, JS & Tailwind",
+        w2Desc: "Arassa interfeýs, süzgüçler, köp dilli dolandyryş we ygtybarly logika bilen işleýän ulgamlar gurýaryn.",
+        w3Title: "3. Mugallym we tejribe",
+        w3Desc: "Mugallymym bilen bilelikde taslamalary kämilleşdirip, real okuw we jemgyýetçilik peýdasyny göz öňünde tutýaryn.",
+        stackTitle: "Tehnologiýalar we iş gurallary",
+        contactTitle: "Habarlaşmak we hyzmatdaşlyk",
+        contactSub: "Taslamalar, okuw ulgamlary ýa-da açyk çeşme goşandy boýunça ýüz tutup bilersiňiz.",
+        footerText: "Alparslan Myradow • Mary, Türkmenistan • TypeScript, JavaScript & Tailwind CSS"
+      },
+      ru: {
+        htmlLang: "ru",
+        navProjects: "Проекты",
+        navWorkflow: "Подход",
+        navStack: "Стек",
+        navContact: "Контакты",
+        locationBadge: "Мары, Туркменистан • 17 лет",
+        handleTag: "Alpy • Alpy Codex • Alpy Traider",
+        eyebrow: "FULLSTACK WEB • TYPESCRIPT & JAVASCRIPT • BLENDER 3D • OPEN SOURCE",
+        roleLine: "Разработчик веб- и интерактивных систем • 3D-роботы и учебные проекты",
+        heroBio: "Школьник и самостоятельный разработчик. Создаю веб-приложения для реальных задач, виртуальную химическую лабораторию, концепты 3D-роботов в Blender и ежедневно вношу вклад на GitHub. Предпочитаю писать код вручную шаг за шагом для глубокого понимания.",
+        copyEmailBtn: "Скопировать почту: pp2561291@gmail.com",
+        copiedEmail: "Скопировано: pp2561291@gmail.com",
+        expandAllBtn: "Раскрыть всё",
+        collapseAllBtn: "Свернуть всё",
+        stat1: "Робот в Blender и внутренний дизайн",
+        stat2: "Виртуальная химлаборатория",
+        stat3: "Ежедневные коммиты и PR",
+        stat4: "Поддержка 3 языков (TK / RU / EN)",
+        projectsEyebrow: "РЕАЛЬНЫЕ ПРОЕКТЫ И РАБОТЫ",
+        projectsTitle: "Созданные и развиваемые проекты",
+        filterAll: "Все",
+        filterWeb: "Веб и учёба",
+        filter3d: "3D и GDD",
+        filterOss: "GitHub и PR",
+        p1Tag: "Образование и наука",
+        p1Title: "Виртуальная химическая лаборатория",
+        p1Sub: "Школьный проект, разрабатываемый вместе с преподавателем",
+        p1Desc: "Интерактивная система химических формул и реакций для школ, где не хватает физического лабораторного оборудования.",
+        p1Goal: "Цель: публикация в Google Play и размещение авторства Алпарслана Мырадова внутри программы.",
+        p2Tag: "Blender 3D и GDD",
+        p2Title: "3D-робот компаньон",
+        p2Sub: "Сине-зелёно-белая стилистика и фокус на внутреннем устройстве",
+        p2Desc: "3D-модель робота в Blender, эмблема ИИ и проработка игрового дизайна (GDD).",
+        p2Goal: "Главное отличие: глубокая проработка внутренней конструкции и дизайна робота в сравнении с обычными играми-говорилками.",
+        p3Tag: "Веб-приложения",
+        p3Title: "Nazar Market, Sohbet Barber и Ejegul Teacher’s",
+        p3Sub: "Каталог товаров, запись по часам и расписание занятий",
+        p3Item1: "Nazar Market: онлайн-каталог продуктов с панелью управления товарами.",
+        p3Item2: "Sohbet Barber: прайс услуг и почасовая запись для клиентов.",
+        p3Item3: "Ejegul Teacher’s: расписание занятий для преподавателя и учеников начального уровня.",
+        p4Tag: "GitHub и Open Source",
+        p4Title: "Ежедневные коммиты и принятые PR",
+        p4Sub: "Исправление задач по HTML/CSS и регулярная практика",
+        p4Desc: "Поиск и исправление задач по HTML и CSS в открытых репозиториях, слияние Pull Request.",
+        p4Goal: "Укрепление рабочего процесса Git и GitHub за счёт ежедневных коммитов.",
+        workflowTitle: "Как я работаю и учусь?",
+        w1Title: "1. Вручную, шаг за шагом",
+        w1Desc: "Изучаю каждую тему последовательно, набирая код самостоятельно без опоры на автодополнение.",
+        w2Title: "2. TypeScript, JS и Tailwind",
+        w2Desc: "Собираю аккуратные интерфейсы с фильтрацией, переключением языков и предсказуемой логикой.",
+        w3Title: "3. Наставничество и практика",
+        w3Desc: "Развиваю проекты вместе с преподавателем, ориентируясь на реальную пользу в учёбе и повседневной жизни.",
+        stackTitle: "Технологии и инструменты",
+        contactTitle: "Связь и сотрудничество",
+        contactSub: "Свяжитесь со мной по вопросам проектов, учебных систем или открытого кода.",
+        footerText: "Алпарслан Мырадов • Мары, Туркменистан • TypeScript, JavaScript & Tailwind CSS"
+      },
+      en: {
+        htmlLang: "en",
+        navProjects: "Projects",
+        navWorkflow: "Workflow",
+        navStack: "Stack",
+        navContact: "Contact",
+        locationBadge: "Mary, Turkmenistan • 17 y/o",
+        handleTag: "Alpy • Alpy Codex • Alpy Traider",
+        eyebrow: "FULLSTACK WEB • TYPESCRIPT & JAVASCRIPT • BLENDER 3D • OPEN SOURCE",
+        roleLine: "Web & Interactive Systems Builder • 3D Robot & Educational Projects",
+        heroBio: "High school student and self-driven developer. I build practical web apps, an interactive chemistry lab, Blender 3D robot concepts, and daily GitHub contributions. I prefer typing code manually step by step to build real understanding.",
+        copyEmailBtn: "Copy email: pp2561291@gmail.com",
+        copiedEmail: "Copied: pp2561291@gmail.com",
+        expandAllBtn: "Expand All",
+        collapseAllBtn: "Collapse All",
+        stat1: "Blender robot & internal design",
+        stat2: "Virtual chemistry laboratory",
+        stat3: "Daily GitHub commits & PRs",
+        stat4: "3-language interface (TK / RU / EN)",
+        projectsEyebrow: "ACTUAL BUILDS & WORK",
+        projectsTitle: "Projects I Built & Am Developing",
+        filterAll: "All",
+        filterWeb: "Web & Edu",
+        filter3d: "3D & GDD",
+        filterOss: "GitHub & PR",
+        p1Tag: "Education & Science",
+        p1Title: "Virtual Chemistry Laboratory",
+        p1Sub: "School lab project developed with a teacher",
+        p1Desc: "Interactive chemical formulas and reactions system built for schools lacking physical lab equipment.",
+        p1Goal: "Goal: publish on Google Play and include Alparslan Myradow attribution inside the application.",
+        p2Tag: "Blender 3D & GDD",
+        p2Title: "3D Robot Companion Concept",
+        p2Sub: "Blue, green & white palette with internal design focus",
+        p2Desc: "Blender 3D robot model, AI emblem, and Game Design Document (GDD) concepts.",
+        p2Goal: "Core advancement: deeper internal robot architecture and design compared to standard talking-pet games.",
+        p3Tag: "Web Applications",
+        p3Title: "Nazar Market, Sohbet Barber & Ejegul Teacher’s",
+        p3Sub: "Grocery catalog, hourly booking & class schedules",
+        p3Item1: "Nazar Market: online grocery catalog with product management.",
+        p3Item2: "Sohbet Barber: service pricing and hourly appointment scheduling.",
+        p3Item3: "Ejegul Teacher’s: teacher and student schedule system for beginner classes.",
+        p4Tag: "GitHub & Open Source",
+        p4Title: "Daily Commits & Merged PRs",
+        p4Sub: "Resolving HTML/CSS issues and consistent shipping",
+        p4Desc: "Finding and fixing HTML and CSS issues in open-source repositories and merging pull requests.",
+        p4Goal: "Strengthening Git and GitHub workflows through consistent daily commits.",
+        workflowTitle: "How I Build & Learn",
+        w1Title: "1. Manual, Step by Step",
+        w1Desc: "I study one topic at a time and type code manually without relying on autocomplete.",
+        w2Title: "2. TypeScript, JS & Tailwind",
+        w2Desc: "I craft clean interfaces with category filtering, multi-language switching, and reliable state logic.",
+        w3Title: "3. Mentorship & Practice",
+        w3Desc: "I refine projects alongside my teacher, focusing on real educational and community value.",
+        stackTitle: "Technologies & Tools",
+        contactTitle: "Contact & Collaboration",
+        contactSub: "Reach out for projects, educational tools, or open-source collaboration.",
+        footerText: "Alparslan Myradow • Mary, Turkmenistan • TypeScript, JavaScript & Tailwind CSS"
+      }
+    };
+
+    let currentLang = "tk";
+
+    function switchLang(lang) {
+      if (!DICT[lang]) return;
+      currentLang = lang;
+      const entry = DICT[lang];
+      document.documentElement.lang = entry.htmlLang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (entry[key]) {
+          el.textContent = entry[key];
+        }
       });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-lang") === lang;
+        btn.className = active
+          ? "lang-btn rounded-lg bg-gradient-to-r from-sky-400 to-emerald-400 px-2.5 py-1 text-slate-950"
+          : "lang-btn rounded-lg px-2.5 py-1 text-slate-300 hover:text-white";
+      });
+    }
+
+    function toggleCard(card) {
+      card.classList.toggle("open");
+      const sign = card.querySelector(".card-sign");
+      if (sign) {
+        sign.textContent = card.classList.contains("open") ? "−" : "+";
+      }
+    }
+
+    function setAllCards(shouldOpen) {
+      document.querySelectorAll(".project-item").forEach((card) => {
+        card.classList.toggle("open", shouldOpen);
+        const sign = card.querySelector(".card-sign");
+        if (sign) {
+          sign.textContent = shouldOpen ? "−" : "+";
+        }
+      });
+    }
+
+    function filterProjects(category) {
+      document.querySelectorAll(".project-item").forEach((card) => {
+        const match = category === "all" || card.getAttribute("data-category") === category;
+        card.style.display = match ? "block" : "none";
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-filter") === category;
+        btn.className = active
+          ? "filter-btn rounded-lg bg-sky-400/20 px-3 py-1.5 text-sky-300"
+          : "filter-btn rounded-lg px-3 py-1.5 text-slate-300 hover:text-white";
+      });
+    }
+
+    function copyEmail() {
+      const email = "pp2561291@gmail.com";
+      const label = document.getElementById("copyEmailLabel");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      if (label && DICT[currentLang]) {
+        label.textContent = DICT[currentLang].copiedEmail;
+      }
     }
   </script>
 </body>
